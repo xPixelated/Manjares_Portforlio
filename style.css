@@ -20,6 +20,11 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-image: url("UI Elements/Background/background.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
 }
 
 h1,
@@ -83,6 +88,11 @@ header {
     padding: 1rem 2rem;
 }
 
+a {
+  color: inherit;
+  text-decoration: none; /* Optional: also removes the underline */
+}
+
 .profile-brand {
     display: flex;
     align-items: center;
@@ -100,6 +110,12 @@ header {
 .Title {
     margin: 0;
     text-align: left;
+    color: #ffffff;
+}
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
 nav ul {
@@ -124,6 +140,18 @@ nav ul {
     }
 }
 
+.contact-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.contact-header > h2 {
+    color: #ffffff;
+}
+
 .contact {
     display: flex;
     flex-direction: column;
@@ -135,21 +163,26 @@ nav ul {
     display: flex;          /* Places all child boxes on one horizontal line */
     gap: 16px;              /* Space between the three boxes */
     padding: 16px;
-    width: 100%;              /* Ensures the row takes up the full width of the container */
+    width: 100%;
+    box-sizing: border-box;
 }
 .smooth-box {
     flex: 1;                /* Makes all 3 boxes share equal width */
     min-width: 0;           /* Prevents text overflow from breaking the row */
-    background-color: #f4f6fb;
-    border: 1px solid #d0d7e6;
+    background-color: rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 16px;    /* Smooth corners (increase px for rounder corners) */
     padding: 20px;
     box-sizing: border-box;
     overflow-wrap: anywhere;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
 /* Footer */
 footer {
     text-align: center;
     margin-top: auto;
+    color: #ffffff;
 }
