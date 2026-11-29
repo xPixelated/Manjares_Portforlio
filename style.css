@@ -139,13 +139,14 @@ nav ul {
         gap: 1rem;
     }
 }
-
+/* ===== Contact Section: START ===== */
 .contact-header {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     margin-top: 20px;
+    color: #ffffff;
 }
 
 .contact-header > h2 {
@@ -179,6 +180,49 @@ nav ul {
     backdrop-filter: blur(12px);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
+/* Contact Icon Section: START */
+.discord-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.discord-heading .box-title {
+    margin: 0;
+}
+
+.icon-discord {
+    width: 28px;
+    height: 28px;
+}
+.email-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.email-heading .box-title {
+    margin: 0;
+}
+.icon-email {
+    width: 28px;
+    height: 28px;
+}
+.tiktok-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.tiktok-heading .box-title {
+    margin: 0;
+}
+.icon-tiktok {
+    width: 28px;
+    height: 28px;
+}
+/* ===== Contact Section: END ===== */
 
 /* Footer */
 footer {
