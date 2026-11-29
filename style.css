@@ -1,10 +1,38 @@
+@font-face {
+    font-family: "Poppins";
+    src: url("UI Elements/Fonts/Poppins-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("UI Elements/Fonts/Poppins-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+}
+
 body {
-    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
     margin: 0;
     padding: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+}
+
+button {
+    font: inherit;
 }
 
 /* ===== POPUP WELCOME WINDOW: START ===== */
@@ -47,9 +75,53 @@ body {
 
 /* ===== POPUP WELCOME WINDOW: END ===== */
 
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 2rem;
+}
+
+.profile-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.profile-image {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 .Title {
-    text-align: center;
-    margin-top: 20px;
+    margin: 0;
+    text-align: left;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 520px) {
+    header {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+        gap: 1rem;
+    }
 }
 
 .contact {
