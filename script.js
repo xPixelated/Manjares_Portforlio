@@ -25,6 +25,34 @@ document.addEventListener("DOMContentLoaded", () => {
   closeTimer = window.setTimeout(closeModal, 5000);
   /* ===== POPUP WELCOME WINDOW: END ===== */
 
+  /* ===== Typing effect ===== */
+  const roles = [
+    "Aspiring Video Editor",
+    "Color Grading Enthusiast",
+    "After Effects Beginner (below a beginner level)",
+    "Always Learning"
+  ];
+  const typed = document.getElementById("typed-text");
+  let roleIdx = 0, charIdx = 0, deleting = false;
+
+  const type = () => {
+    const word = roles[roleIdx];
+    typed.textContent = word.slice(0, charIdx);
+    let delay = deleting ? 40 : 85;
+
+    if (!deleting && charIdx === word.length) {
+      deleting = true;
+      delay = 1600;
+    } else if (deleting && charIdx === 0) {
+      deleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      delay = 400;
+    }
+    charIdx += deleting ? -1 : 1;
+    setTimeout(type, delay);
+  };
+  type();
+
   /* ===== Contact: copy Discord name ===== */
   const discordBox = document.getElementById("discord-box");
   const hint = document.getElementById("copy-hint");
