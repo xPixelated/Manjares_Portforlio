@@ -24,4 +24,21 @@ document.addEventListener("DOMContentLoaded", () => {
   closeBtn.addEventListener("click", closeModal);
   closeTimer = window.setTimeout(closeModal, 5000);
   /* ===== POPUP WELCOME WINDOW: END ===== */
+
+  /* ===== Contact: copy Discord name ===== */
+  const discordBox = document.getElementById("discord-box");
+  const hint = document.getElementById("copy-hint");
+  const copyDiscord = async () => {
+    try {
+      await navigator.clipboard.writeText("xsharktale");
+      hint.textContent = "Copied!";
+    } catch {
+      hint.textContent = "Username: xsharktale";
+    }
+    hint.style.opacity = 1;
+    setTimeout(() => { hint.textContent = "Click to copy"; hint.style.opacity = ""; }, 1800);
+  };
+  discordBox.addEventListener("click", copyDiscord);
+  discordBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyDiscord(); } });
+
 });

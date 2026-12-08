@@ -1,16 +1,31 @@
 @font-face {
     font-family: "Poppins";
-    src: url("UI Elements/Fonts/Poppins-Medium.ttf") format("truetype");
+    src: url("assets/Fonts/Poppins-Medium.ttf") format("truetype");
     font-weight: 500;
     font-style: normal;
 }
 
 @font-face {
     font-family: "Poppins";
-    src: url("UI Elements/Fonts/Poppins-Bold.ttf") format("truetype");
+    src: url("assets/Fonts/Poppins-Bold.ttf") format("truetype");
     font-weight: 700;
     font-style: normal;
 }
+
+:root {
+    --accent: #ffb86b;
+    --accent-2: #ff7e5f;
+    --glass: rgba(255, 255, 255, 0.22);
+    --glass-strong: rgba(255, 255, 255, 0.3);
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --text: #ffffff;
+    --text-soft: rgba(255, 255, 255, 0.88);
+    --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
     font-family: "Poppins", sans-serif;
@@ -20,11 +35,20 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-image: url("UI Elements/Background/background.jpg");
+    background-image: url("assets/Background/background.jpg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+}
+
+/* soft dark layer so text stays readable on the busy photo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(20, 10, 5, 0.25) 0%, rgba(20, 10, 5, 0.45) 100%);
 }
 
 h1,
@@ -39,6 +63,9 @@ h6 {
 button {
     font: inherit;
 }
+a { color: inherit; text-decoration: none; }
+main { width: 100%; }
+
 
 /* ===== POPUP WELCOME WINDOW: START ===== */
 .modal {
@@ -180,49 +207,37 @@ nav ul {
     backdrop-filter: blur(12px);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
-/* Contact Icon Section: START */
-.discord-heading {
+/* ===== Contact Section: START ===== */
+.contact-header {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    text-align: center;
+    color: #ffffff;
+    padding-bottom: 60px;
 }
-
-.discord-heading .box-title {
-    margin: 0;
-}
-
-.icon-discord {
-    width: 28px;
-    height: 28px;
-}
-.email-heading {
+.contact-intro { margin: -12px 0 10px; color: var(--text-soft); }
+.box-row {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    gap: 16px;
+    padding: 16px 0;
+    width: 100%;
 }
-.email-heading .box-title {
-    margin: 0;
+.contact-box {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
 }
-.icon-email {
-    width: 28px;
-    height: 28px;
-}
-.tiktok-heading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-.tiktok-heading .box-title {
-    margin: 0;
-}
-.icon-tiktok {
-    width: 28px;
-    height: 28px;
-}
+.contact-box:hover { transform: translateY(-6px); background: var(--glass-strong); }
+.contact-heading { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.contact-heading .box-title { margin: 0; }
+.contact-icon { width: 28px; height: 28px; }
+.contact-box p { margin: 14px 0 6px; }
+.copy-hint { font-size: 0.75rem; color: var(--accent); opacity: 0; transition: opacity 0.3s ease; }
+.contact-box:hover .copy-hint, .contact-box:focus-visible .copy-hint { opacity: 1; }
 /* ===== Contact Section: END ===== */
+
 
 /* Footer */
 footer {
