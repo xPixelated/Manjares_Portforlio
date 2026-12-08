@@ -41,4 +41,29 @@ document.addEventListener("DOMContentLoaded", () => {
   discordBox.addEventListener("click", copyDiscord);
   discordBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyDiscord(); } });
 
+  /* ===== Reveal on scroll + counters + skill bars ===== */
+  const animateCount = el => {
+    const target = +el.dataset.count;
+    let n = 0;
+    const step = () => {
+      n += 1;
+      el.textContent = n;
+      if (n < target) setTimeout(step, 350);
+    };
+    step();
+  };
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.classList.add("visible");
+      el.querySelectorAll("[data-count]").forEach(animateCount);
+      el.querySelectorAll(".bar").forEach(b => { b.firstElementChild.style.width = b.dataset.level + "%"; });
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  
 });
