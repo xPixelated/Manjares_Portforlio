@@ -19,19 +19,49 @@
     </div>
     <!-- ===== POPUP WELCOME WINDOW: END ===== -->
 
-    <header>
-        <div class="profile-brand">
+    <header id="site-header">
+        <a class="profile-brand" href="#home">
             <img class="profile-image" src="assets/Profile/Profile.jpg" alt="Profile photo">
             <h1 class="Title">MyProfile</h1>
-        </div>
+        </a>
         <nav>
             <ul>
                 <li><a class="nav-link" href="#about">About Me</a></li>
+                <li><a class="nav-link" href="#skills">Skills</a></li>
                 <li><a class="nav-link" href="#projects">Projects</a></li>
                 <li><a class="nav-link" href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
+
+    <main>
+
+    <!-- ===== Hero Section: START ===== -->
+    <section id="home" class="hero">
+        <div class="hero-text reveal">
+            <p class="eyebrow">Hello there, I'm</p>
+            <h2 class="hero-name">Joaquin Antonio Manjares</h2>
+            <p class="hero-role">
+                <span id="typed-text"></span><span class="cursor">|</span>
+            </p>
+            <p class="hero-blurb">
+                I'm a student who fell in love with video editing and cinematography. I'm still learning every day,
+                and I like turning raw footage into something that feels like a scene from a movie.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-solid">See my work</a>
+                <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            </div>
+        </div>
+        <div class="hero-photo reveal">
+            <div class="photo-ring">
+                <img src="assets/Profile/Profile.jpg" alt="Photo of Joaquin">
+            </div>
+            <span class="floating-chip chip-1">DaVinci Resolve</span>
+            <span class="floating-chip chip-2">After Effects</span>
+        </div>
+    </section>
+    <!-- ===== Hero Section: END ===== -->
 
     <!-- ===== Contact Section: START ===== -->
     <section id="contact" class="contact-header section">
@@ -65,6 +95,8 @@
     </div>
     </section>
     <!-- ===== Contact Section: END ===== -->
+
+    </main>    
 
     <footer>
         <p>&copy; 2026 Joaquin. All rights reserved.</p>
