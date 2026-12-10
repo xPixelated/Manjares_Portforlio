@@ -91,6 +91,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* ===== Before / after slider ===== */
+  const compare = document.getElementById("compare");
+  const range = document.getElementById("compare-range");
+  range.addEventListener("input", () => compare.style.setProperty("--pos", range.value + "%"));
+
   /* ===== Contact: copy Discord name ===== */
   const discordBox = document.getElementById("discord-box");
   const hint = document.getElementById("copy-hint");
