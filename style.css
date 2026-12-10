@@ -171,6 +171,7 @@ header {
     margin: 0;
     text-align: left;
     color: #ffffff;
+    font-size: 1.5rem;
 }
 nav ul {
     display: flex;
@@ -339,6 +340,18 @@ nav ul {
 .chip-1 { top: 8%; right: 0; }
 .chip-2 { bottom: 10%; left: 0; animation-delay: 1.5s; }
 @keyframes float { 50% { transform: translateY(-10px); } }
+
+/* About Section */
+.about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+.about-card { padding: 28px; line-height: 1.8; }
+.about-card h3 { margin-top: 0; font-size: 1.3rem; }
+.about-card strong { color: var(--accent); }
+.about-side { display: grid; gap: 16px; }
+.stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.stat-number { font-size: 2.4rem; font-weight: 700; color: var(--accent); }
+.stat-plus { font-size: 1.6rem; font-weight: 700; color: var(--accent); margin-left: -6px; }
+.stat-label { flex-basis: 100%; color: var(--text-soft); }
+
 
 /* ===== Contact Section: START ===== */
 .contact-header {
