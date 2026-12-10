@@ -9,20 +9,21 @@
 </head>
 <body>
 
-    <!-- ===== POPUP WELCOME WINDOW: START ===== -->
-    <div id="greeting-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-content">
-            <h1 id="modal-title">Welcome!</h1>
-            <p>Glad to have you here. Welcome to my portfolio!</p>
-            <button id="close-modal-btn" type="button">Got it</button>
-        </div>
+    <!-- ===== INTRO ANIMATION: START ===== -->
+    <div id="intro" class="intro" aria-hidden="true">
+        <div class="intro-half intro-half-a"><p class="intro-word"><span class="intro-line"><span style="--i:0">W</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">c</span><span style="--i:4">o</span><span style="--i:5">m</span><span style="--i:6">e</span></span></p></div>
+        <div class="intro-half intro-half-b"><p class="intro-word"><span class="intro-line"><span style="--i:0">W</span><span style="--i:1">e</span><span style="--i:2">l</span><span style="--i:3">c</span><span style="--i:4">o</span><span style="--i:5">m</span><span style="--i:6">e</span></span></p></div>
+        <svg class="intro-slash" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <line x1="100" y1="0" x2="0" y2="100" />
+        </svg>
     </div>
-    <!-- ===== POPUP WELCOME WINDOW: END ===== -->
+    <noscript><style>.intro { display: none; }</style></noscript>
+    <!-- ===== INTRO ANIMATION: END ===== -->
 
     <header id="site-header">
         <a class="profile-brand" href="#home">
             <img class="profile-image" src="assets/Profile/Profile.jpg" alt="Profile photo">
-            <h1 class="Title">MyProfile</h1>
+            <h1 class="Title">@wakin.mjs</h1>
         </a>
         <nav>
             <ul>
@@ -40,12 +41,12 @@
     <section id="home" class="hero">
         <div class="hero-text reveal">
             <p class="eyebrow">Hello there, I'm</p>
-            <h2 class="hero-name">Joaquin Antonio Manjares</h2>
+            <h2 class="hero-name">Joaquin Manjares</h2>
             <p class="hero-role">
                 <span id="typed-text"></span><span class="cursor">|</span>
             </p>
             <p class="hero-blurb">
-                I'm a student who fell in love with video editing and cinematography. I'm still learning every day,
+                I'm a student who fell in love with video editing. I'm still learning every day,
                 and I like turning raw footage into something that feels like a scene from a movie.
             </p>
             <div class="hero-buttons">
@@ -55,7 +56,17 @@
         </div>
         <div class="hero-photo reveal">
             <div class="photo-ring">
-                <img src="assets/Profile/Profile.jpg" alt="Photo of Joaquin">
+                <!-- Slideshow: every <img class="slide"> cycles automatically.
+                     Keep is-active on the FIRST one only. Add more photos by copying a line. -->
+                <div class="slideshow" id="hero-slideshow">
+                    <img class="slide is-active" src="assets/Profile/Profile.jpg" alt="Photo of Joaquin">
+                    <img class="slide" src="assets/Profile/2.jpg" alt="Me">
+                    <img class="slide" src="assets/Profile/3.jpg" alt="Me">
+                    <img class="slide" src="assets/Profile/4.jpg" alt="Me">
+                    <img class="slide" src="assets/Profile/5.jpg" alt="Me">
+                    <img class="slide" src="assets/Profile/6.jpg" alt="Me">
+                    
+                </div>
             </div>
             <span class="floating-chip chip-1">DaVinci Resolve</span>
             <span class="floating-chip chip-2">After Effects</span>
@@ -70,7 +81,7 @@
     <div class="box-row">
     <div class="smooth-box contact-box reveal" id="discord-box" role="button" tabindex="0" title="Click to copy">
       <div class="contact-heading">
-        <img class="contact-icon" src="assets\Icons\discord-icon.png" alt="">
+        <img class="contact-icon" src="assets/Icons/discord-icon.png" alt="">
         <h3 class="box-title">Discord</h3>
       </div>
       <p>@xsharktale</p>
@@ -78,7 +89,7 @@
     </div>
     <a class="smooth-box contact-box reveal" href="mailto:joaquinantonio.manjares@cvsu.edu.ph">
         <div class="contact-heading">
-        <img class="contact-icon" src="assets\Icons\email-icon.png" alt="">
+        <img class="contact-icon" src="assets/Icons/email-icon.png" alt="">
         <h3 class="box-title">Email</h3>
       </div>
       <p>joaquinantonio.manjares@cvsu.edu.ph</p>
@@ -86,7 +97,7 @@
     </a>
     <a class="smooth-box contact-box reveal" href="https://www.tiktok.com/@xsharktale0" target="_blank" rel="noopener">
       <div class="contact-heading">
-        <img class="contact-icon" src="assets\Icons\tiktok-icon.png" alt="">
+        <img class="contact-icon" src="assets/Icons/tiktok-icon.png" alt="">
         <h3 class="box-title">Tiktok</h3>
       </div>
       <p>@xsharktale0</p>

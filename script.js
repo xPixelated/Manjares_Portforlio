@@ -1,35 +1,59 @@
 document.addEventListener("DOMContentLoaded", () => {
-  /* ===== POPUP WELCOME WINDOW: START ===== */
-  const modal = document.getElementById("greeting-modal");
-  const closeBtn = document.getElementById("close-modal-btn");
-  let closeTimer;
+  /* ===== INTRO ANIMATION: START ===== */
+  // Things that should wait for the intro (typing, slideshow, scroll reveal) register here
+  const introCallbacks = [];
+  const onIntroOpen = fn => introCallbacks.push(fn);
+  const fireIntroOpen = () => introCallbacks.splice(0).forEach(fn => fn());
 
-  const closeModal = () => {
-    window.clearTimeout(closeTimer);
-    modal.classList.remove("is-open");
-    modal.classList.add("is-leaving");
+  const intro = document.getElementById("intro");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    window.setTimeout(() => {
-      modal.classList.remove("is-leaving");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-    }, 800);
-  };
+  if (intro && reduceMotion) {
+    intro.classList.add("is-done");
+  } else if (intro) {
+    let cutTimer;
+    document.body.style.overflow = "hidden";
 
-  document.body.style.overflow = "hidden";
-  requestAnimationFrame(() => {
-    modal.classList.add("is-open");
-  });
+    // 3) halves slide apart, page is revealed
+    const open = () => {
+      intro.classList.add("is-open");
+      fireIntroOpen();
+      setTimeout(() => {
+        intro.classList.add("is-done");
+        document.body.style.overflow = "";
+      }, 1200);
+    };
 
-  closeBtn.addEventListener("click", closeModal);
-  closeTimer = window.setTimeout(closeModal, 5000);
-  /* ===== POPUP WELCOME WINDOW: END ===== */
+    // 2) slash cuts the word
+    const cut = () => {
+      if (intro.classList.contains("is-cut")) return;
+      clearTimeout(cutTimer);
+      intro.classList.add("is-cut");
+      setTimeout(open, 450);
+    };
+
+    // 1) word appears, then waits a moment before the cut
+    const start = () => {
+      intro.classList.add("is-ready");
+      cutTimer = setTimeout(cut, 1900);
+    };
+
+    // wait for the font so the word doesn't flash in a different font
+    Promise.race([
+      document.fonts.load('700 1em "Poppins"'),
+      new Promise(resolve => setTimeout(resolve, 1200))
+    ]).then(start);
+
+    // tap / click anywhere to skip the wait
+    intro.addEventListener("click", cut);
+  }
+  /* ===== INTRO ANIMATION: END ===== */
 
   /* ===== Typing effect ===== */
   const roles = [
     "Aspiring Video Editor",
     "Color Grading Enthusiast",
-    "After Effects Beginner (below a beginner level)",
+    "After Effects Beginner",
     "Always Learning"
   ];
   const typed = document.getElementById("typed-text");
@@ -51,23 +75,39 @@ document.addEventListener("DOMContentLoaded", () => {
     charIdx += deleting ? -1 : 1;
     setTimeout(type, delay);
   };
-  type();
+  if (typed) onIntroOpen(type);
+
+  /* ===== Hero photo slideshow (passive, no controls) ===== */
+  const SLIDE_INTERVAL = 3500;   // ms each photo stays on screen
+  const slides = document.querySelectorAll("#hero-slideshow .slide");
+  if (slides.length > 1 && !reduceMotion) {
+    onIntroOpen(() => {
+      let current = 0;
+      setInterval(() => {
+        slides[current].classList.remove("is-active");
+        current = (current + 1) % slides.length;
+        slides[current].classList.add("is-active");
+      }, SLIDE_INTERVAL);
+    });
+  }
 
   /* ===== Contact: copy Discord name ===== */
   const discordBox = document.getElementById("discord-box");
   const hint = document.getElementById("copy-hint");
-  const copyDiscord = async () => {
-    try {
-      await navigator.clipboard.writeText("xsharktale");
-      hint.textContent = "Copied!";
-    } catch {
-      hint.textContent = "Username: xsharktale";
-    }
-    hint.style.opacity = 1;
-    setTimeout(() => { hint.textContent = "Click to copy"; hint.style.opacity = ""; }, 1800);
-  };
-  discordBox.addEventListener("click", copyDiscord);
-  discordBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyDiscord(); } });
+  if (discordBox && hint) {
+    const copyDiscord = async () => {
+      try {
+        await navigator.clipboard.writeText("xsharktale");
+        hint.textContent = "Copied!";
+      } catch {
+        hint.textContent = "Username: xsharktale";
+      }
+      hint.style.opacity = 1;
+      setTimeout(() => { hint.textContent = "Click to copy"; hint.style.opacity = ""; }, 1800);
+    };
+    discordBox.addEventListener("click", copyDiscord);
+    discordBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyDiscord(); } });
+  }
 
   /* ===== Reveal on scroll + counters + skill bars ===== */
   const animateCount = el => {
@@ -92,6 +132,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, { threshold: 0.15 });
 
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-  
+  // starts when the intro opens, so you actually see the page fade in
+  onIntroOpen(() => document.querySelectorAll(".reveal").forEach(el => io.observe(el)));
+
+  // no intro on the page (or it was skipped): start everything right away
+  if (!intro || intro.classList.contains("is-done")) fireIntroOpen();
 });
