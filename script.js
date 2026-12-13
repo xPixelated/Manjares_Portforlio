@@ -30,8 +30,17 @@ const projects = [
     title: "Terry's Vlog #1",
     category: "personal",
     description: "This vlog is solely for fun purposes, we filmed our experience going to the mall because we had to order pizza for our christmas party at school. I edited this vlog like a fast paced vlog with a lot of cuts to make it more entertaining.",
-    tags: ["Vlog", "DaVinci Resolve", "Filmora"],
+    tags: ["Vlog", "Filmora"],
     video: "https://www.youtube.com/watch?v=mWRgnLU6PUo",
+    thumb: "",
+    gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
+  },
+  {
+    title: "Terry's Vlog #2",
+    category: "personal",
+    description: "This vlog is solely for fun purposes, we just decided to vlog during that time because it was our vacant time. I edited this vlog like a fast paced vlog with a lot of cuts to make it more entertaining.",
+    tags: ["Vlog", "Filmora"],
+    video: "https://www.youtube.com/watch?v=-Z3yP_y2k9M",
     thumb: "",
     gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
   },
@@ -45,10 +54,19 @@ const projects = [
     gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
   },
   {
+    title: "Lifetime",
+    category: "tiktok",
+    description: "Minecraft edit that I posted on TikTok.",
+    tags: ["TikTok", "Minecraft", "Filmora"],
+    video: "https://www.youtube.com/watch?v=52uYw_jjw7E",  
+    thumb: "",
+    gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
+  },
+  {
     title: "Pahina x Kalapastangan",
     category: "tiktok",
     description: "One of my own edits that I posted on TikTok.",
-    tags: ["TikTok", "Editing"],
+    tags: ["TikTok", "Minecraft", "Filmora"],
     video: "https://www.youtube.com/watch?v=59ZNW6EZKUk",  
     thumb: "",
     gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
