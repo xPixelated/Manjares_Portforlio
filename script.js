@@ -143,6 +143,91 @@ document.addEventListener("DOMContentLoaded", () => {
     return { kind: "iframe", src: url };
   }
 
+  /* ===== Build project cards ===== */
+  const grid = document.getElementById("projects-grid");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  projects.forEach((p, i) => {
+    const media = getMedia(p.video);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "smooth-box project-card reveal";
+    card.dataset.category = p.category;
+
+    let thumbStyle = `background:${p.gradient}`;
+    if (p.thumb) {
+      thumbStyle = `background-image:url('${esc(p.thumb)}')`;
+    } else if (media && media.kind === "youtube") {
+      // automatic cover from YouTube (gradient shows while it loads or if offline)
+      thumbStyle = `background-image:url('https://i.ytimg.com/vi/${media.id}/hqdefault.jpg'), ${p.gradient}`;
+    }
+    // local video files use their own first frame as the cover
+    const thumbVideo = !p.thumb && media && media.kind === "file"
+      ? `<video class="thumb-video" src="${esc(media.src)}#t=0.5" muted playsinline preload="metadata"></video>`
+      : "";
+
+    card.innerHTML = `
+      <div class="project-thumb" style="${thumbStyle}">
+        ${thumbVideo}
+        <span class="play">&#9654;</span>
+      </div>
+      <div class="project-body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.description)}</p>
+        ${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+      </div>`;
+    card.addEventListener("click", () => openLightbox(i));
+    grid.appendChild(card);
+  });
+
+  /* ===== Lightbox ===== */
+  const lightbox = document.getElementById("lightbox");
+  const lbMedia = document.getElementById("lb-media");
+  const lbTitle = document.getElementById("lb-title");
+  const lbDesc = document.getElementById("lb-desc");
+  const lbTags = document.getElementById("lb-tags");
+
+  function openLightbox(i) {
+    const p = projects[i];
+    const media = getMedia(p.video);
+    const bg = p.thumb ? `background-image:url('${esc(p.thumb)}')` : `background:${p.gradient}`;
+    let extra = "";
+    lbMedia.className = "lightbox-media";
+
+    if (!media) {
+      lbMedia.innerHTML = `<div class="no-video" style="${bg}">Video coming soon</div>`;
+    } else if (media.kind === "file") {
+      lbMedia.innerHTML = `<video src="${esc(media.src)}" controls autoplay playsinline></video>`;
+    } else if (media.kind === "tiktok") {
+      lbMedia.classList.add("vertical"); // TikTok is a tall 9:16 video
+      lbMedia.innerHTML = `<iframe src="${esc(media.src)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" title="${esc(p.title)}"></iframe>`;
+      extra = `<a class="lb-link" href="${esc(media.link)}" target="_blank" rel="noopener">Open on TikTok &#8599;</a>`;
+    } else if (media.kind === "tiktok-bad") {
+      lbMedia.innerHTML = `<div class="no-video" style="${bg}">That TikTok link has no video number in it.<br>Use the full link (it contains /video/ and a long number).</div>`;
+      extra = `<a class="lb-link" href="${esc(media.link)}" target="_blank" rel="noopener">Open on TikTok &#8599;</a>`;
+    } else {
+      if (media.vertical) lbMedia.classList.add("vertical"); // YouTube Shorts
+      lbMedia.innerHTML = `<iframe src="${esc(media.src)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${esc(p.title)}"></iframe>`;
+    }
+
+    lbTitle.textContent = p.title;
+    lbDesc.textContent = p.description;
+    lbTags.innerHTML = p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("") + extra;
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lbMedia.innerHTML = ""; // stops any playing video
+    document.body.style.overflow = "";
+  }
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+  
   /* ===== Before / after slider ===== */
   const compare = document.getElementById("compare");
   const range = document.getElementById("compare-range");
