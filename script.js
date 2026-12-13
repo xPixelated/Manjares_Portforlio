@@ -121,6 +121,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+/* ===== Work out what kind of link a project video is ===== */
+  function getMedia(url) {
+    if (!url) return null;
+
+    if (/tiktok\.com/i.test(url)) {
+      const m = url.match(/\/video\/(\d+)/) || url.match(/embed\/v2\/(\d+)/) || url.match(/player\/v1\/(\d+)/);
+      return m
+        ? { kind: "tiktok", src: "https://www.tiktok.com/embed/v2/" + m[1], link: url }
+        : { kind: "tiktok-bad", link: url };
+    }
+
+    if (/youtu\.be|youtube\.com/i.test(url)) {
+      const m = url.match(/youtu\.be\/([\w-]{11})/) || url.match(/[?&]v=([\w-]{11})/) || url.match(/\/(?:embed|shorts|live)\/([\w-]{11})/);
+      return m
+        ? { kind: "youtube", id: m[1], src: "https://www.youtube.com/embed/" + m[1] + "?rel=0", vertical: /\/shorts\//i.test(url), link: url }
+        : { kind: "iframe", src: url };
+    }
+
+    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return { kind: "file", src: url };
+    return { kind: "iframe", src: url };
+  }
+
   /* ===== Before / after slider ===== */
   const compare = document.getElementById("compare");
   const range = document.getElementById("compare-range");
