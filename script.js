@@ -89,6 +89,15 @@ const projects = [
     thumb: "",
     gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
   },
+  {
+    title: "Memories",
+    category: "tiktok",
+    description: "Minecraft edit that I posted on TikTok.",
+    tags: ["TikTok", "Minecraft", "Filmora"],
+    video: "https://www.youtube.com/watch?v=Zb9Bg_N16ms",  
+    thumb: "",
+    gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
+  },
 
 ];
 
