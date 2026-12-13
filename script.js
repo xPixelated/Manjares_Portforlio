@@ -180,6 +180,33 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.appendChild(card);
   });
 
+  /* ===== Category tabs (School / Personal) ===== */
+  const emptyMsg = document.createElement("p");
+  emptyMsg.className = "projects-empty";
+  emptyMsg.textContent = "Nothing here yet, more coming soon.";
+  emptyMsg.hidden = true;
+  grid.after(emptyMsg);
+
+  const filterBtns = document.querySelectorAll(".filter");
+  const applyFilter = f => {
+    let shown = 0;
+    document.querySelectorAll(".project-card").forEach(c => {
+      const hide = c.dataset.category !== f;
+      c.classList.toggle("hide", hide);
+      if (!hide) shown++;
+    });
+    emptyMsg.hidden = shown > 0;
+  };
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilter(btn.dataset.filter);
+    });
+  });
+  const firstActive = document.querySelector(".filter.active");
+  if (firstActive) applyFilter(firstActive.dataset.filter);
+
   /* ===== Lightbox ===== */
   const lightbox = document.getElementById("lightbox");
   const lbMedia = document.getElementById("lb-media");
