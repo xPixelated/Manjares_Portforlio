@@ -1,3 +1,33 @@
+const projects = [
+  {
+    title: "School Project 1",
+    category: "school",
+    description: "Replace this with a short line about the project: what the assignment was and what you edited.",
+    tags: ["Video Editing", "DaVinci Resolve"],
+    video: "https://www.youtube.com/watch?v=THDLBTGxMtc",   // e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    thumb: "",
+    gradient: "linear-gradient(135deg, #ff7e5f, #feb47b)"
+  },
+  {
+    title: "School Project 2",
+    category: "school",
+    description: "Another school project. Mention the tools or techniques you used (cuts, color grading, motion).",
+    tags: ["Video Editing", "After Effects"],
+    video: "",   // e.g. "https://youtu.be/XXXXXXXXXXX"
+    thumb: "",
+    gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
+  },
+  {
+    title: "My TikTok Edit",
+    category: "personal",
+    description: "One of my own edits that I posted on TikTok. Tap to watch it right here.",
+    tags: ["TikTok", "Editing"],
+    video: "",   // e.g. "https://www.tiktok.com/@xsharktale0/video/1234567890123456789"
+    thumb: "",
+    gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
+  }
+];
+
 document.addEventListener("DOMContentLoaded", () => {
   /* ===== INTRO ANIMATION: START ===== */
   // Things that should wait for the intro (typing, slideshow, scroll reveal) register here

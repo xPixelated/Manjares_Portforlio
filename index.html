@@ -41,7 +41,7 @@
     <section id="home" class="hero">
         <div class="hero-text reveal">
             <p class="eyebrow">Hello there, I'm</p>
-            <h2 class="hero-name">Joaquin Manjares</h2>
+            <h2 class="hero-name">Joaquin Antonio Manjares</h2>
             <p class="hero-role">
                 <span id="typed-text"></span><span class="cursor">|</span>
             </p>
@@ -59,7 +59,7 @@
                 <!-- Slideshow: every <img class="slide"> cycles automatically.
                      Keep is-active on the FIRST one only. Add more photos by copying a line. -->
                 <div class="slideshow" id="hero-slideshow">
-                    <img class="slide is-active" src="assets/Profile/Profile.jpg" alt="Photo of Joaquin">
+                    <img class="slide is-active" src="assets/Profile/Profile.jpg" alt="Photo of Me">
                     <img class="slide" src="assets/Profile/2.jpg" alt="Me">
                     <img class="slide" src="assets/Profile/3.jpg" alt="Me">
                     <img class="slide" src="assets/Profile/4.jpg" alt="Me">
@@ -115,6 +115,7 @@
             </div>
         </div>
     </section>
+
 
     <!-- ===== Skills Section: START ===== -->
     <section id="skills" class="section">
@@ -191,6 +192,18 @@
         </div>
     </section>
 
+    <!-- ===== Projects Section: START ===== -->
+    <section id="projects" class="section">
+        <h2 class="section-title reveal">Projects</h2>
+        <div class="filters reveal" id="filters">
+            <button type="button" class="filter active" data-filter="school">School Projects</button>
+            <button type="button" class="filter" data-filter="personal">Personal Projects</button>
+        </div>
+        <!-- Cards are generated from the "projects" list at the top of script.js -->
+        <div class="projects-grid" id="projects-grid"></div>
+    </section>
+    <!-- ===== Projects Section: END ===== -->
+
     <!-- CONTACT SECTION -->
     <section id="contact" class="contact-header section">
     <h2 class="section-title reveal">Contact</h2>
@@ -229,6 +242,18 @@
     <footer>
         <p>&copy; 2026 Joaquin. All rights reserved.</p>
     </footer>
+
+    <!-- Project -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+            <div class="lightbox-media" id="lb-media"></div>
+            <h3 id="lb-title"></h3>
+            <p id="lb-desc"></p>
+            <div class="lb-tags" id="lb-tags"></div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 
