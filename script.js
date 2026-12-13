@@ -1,28 +1,28 @@
 const projects = [
   {
-    title: "School Project 1",
+    title: "Pahina by Cup of Joe (Music Video) Group 1 Art Appreciation",
     category: "school",
-    description: "Replace this with a short line about the project: what the assignment was and what you edited.",
-    tags: ["Video Editing", "DaVinci Resolve"],
-    video: "https://www.youtube.com/watch?v=THDLBTGxMtc",   // e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    description: "A music video project for our Art Appreciation class. We used DaVinci Resolve and Filmora to edit the video, applying various cuts, color grading, vfx, and motion graphics techniques to enhance the visual storytelling.",
+    tags: ["Music Video", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=mpT3aEre46I",
     thumb: "",
     gradient: "linear-gradient(135deg, #ff7e5f, #feb47b)"
   },
   {
-    title: "School Project 2",
+    title: "KomFil Documentary IT1A",
     category: "school",
-    description: "Another school project. Mention the tools or techniques you used (cuts, color grading, motion).",
-    tags: ["Video Editing", "After Effects"],
-    video: "",   // e.g. "https://youtu.be/XXXXXXXXXXX"
+    description: "A documentary project for our KomFil class. We used After Effects and DaVinci Resolve to edit the video, incorporating interviews, b-roll footage, and motion graphics to create a compelling narrative.",
+    tags: ["Documentary", "After Effects", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=xY954OX0NZ0",
     thumb: "",
     gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
   },
   {
-    title: "My TikTok Edit",
-    category: "personal",
-    description: "One of my own edits that I posted on TikTok. Tap to watch it right here.",
+    title: "Pahina x Kalapastangan",
+    category: "tiktok",
+    description: "One of my own edits that I posted on TikTok.",
     tags: ["TikTok", "Editing"],
-    video: "",   // e.g. "https://www.tiktok.com/@xsharktale0/video/1234567890123456789"
+    video: "https://www.youtube.com/watch?v=59ZNW6EZKUk",  
     thumb: "",
     gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
   }
