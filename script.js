@@ -70,7 +70,16 @@ const projects = [
     video: "https://www.youtube.com/watch?v=59ZNW6EZKUk",  
     thumb: "",
     gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
-  }
+  },
+  {
+    title: "Multo",
+    category: "tiktok",
+    description: "This was the first minecraft edit that blew up on my TikTok account.",
+    tags: ["TikTok", "Minecraft", "Filmora"],
+    video: "https://www.youtube.com/watch?v=BGVJ9jV8QHc",  
+    thumb: "",
+    gradient: "linear-gradient(135deg, #1a0a3a, #6c4cff)"
+  },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
