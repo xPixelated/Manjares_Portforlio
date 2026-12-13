@@ -18,6 +18,24 @@ const projects = [
     gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
   },
   {
+    title: "Music Video - Group 7 MAPEH",
+    category: "school",
+    description: "A music video project for our MAPEH subject when I was Grade 10",
+    tags: ["Music Video", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=N7Fy9SxFzlo",
+    thumb: "",
+    gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
+  },
+  {
+    title: "Music Video - Bonifacio SY: 2022-2023",
+    category: "personal",
+    description: "A music video montage before our SY 2022-2023 ended.",
+    tags: ["Music Video", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=qMh32wVeMLA",
+    thumb: "",
+    gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
+  },
+  {
     title: "Pahina x Kalapastangan",
     category: "tiktok",
     description: "One of my own edits that I posted on TikTok.",
