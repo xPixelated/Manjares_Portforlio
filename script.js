@@ -1,4 +1,5 @@
 const projects = [
+  /* -- School Projects -- */
   {
     title: "Pahina by Cup of Joe (Music Video) Group 1 Art Appreciation",
     category: "school",
@@ -27,6 +28,25 @@ const projects = [
     gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
   },
   {
+    title: "BONI PATROL - Group 2 Araling Panlipunan",
+    category: "school",
+    description: "A news report project for our Araling Panlipunan subject when I was Grade 10",
+    tags: ["News Report", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=5ssQtWvirvk",
+    thumb: "",  
+    gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
+  },
+  {
+    title: "21st Century Podcast • CSS A SY: 2024 - 2025",
+    category: "school",
+    description: "A podcast project for our 21st Century subject when I was Grade 12",
+    tags: ["Podcast", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=Kvvq6x15_D8",
+    thumb: "",  
+    gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
+  },
+  /* -- Personal Projects -- */
+  {
     title: "Terry's Vlog #1",
     category: "personal",
     description: "This vlog is solely for fun purposes, we filmed our experience going to the mall because we had to order pizza for our christmas party at school. I edited this vlog like a fast paced vlog with a lot of cuts to make it more entertaining.",
@@ -53,6 +73,7 @@ const projects = [
     thumb: "",
     gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
   },
+  /* -- Tiktok Projects -- */
   {
     title: "Lifetime",
     category: "tiktok",
