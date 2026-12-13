@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const applyFilter = f => {
     let shown = 0;
     document.querySelectorAll(".project-card").forEach(c => {
-      const hide = c.dataset.category !== f;
+      const hide = f !== "all" && c.dataset.category !== f;
       c.classList.toggle("hide", hide);
       if (!hide) shown++;
     });
