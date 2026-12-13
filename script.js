@@ -2,7 +2,7 @@ const projects = [
   {
     title: "Pahina by Cup of Joe (Music Video) Group 1 Art Appreciation",
     category: "school",
-    description: "A music video project for our Art Appreciation class. We used DaVinci Resolve and Filmora to edit the video, applying various cuts, color grading, vfx, and motion graphics techniques to enhance the visual storytelling.",
+    description: "A music video project for our Art Appreciation class. I used DaVinci Resolve and Filmora to edit the video, applying various cuts, color grading, vfx, and motion graphics techniques to enhance the visual storytelling.",
     tags: ["Music Video", "DaVinci Resolve", "Filmora"],
     video: "https://www.youtube.com/watch?v=mpT3aEre46I",
     thumb: "",
@@ -11,7 +11,7 @@ const projects = [
   {
     title: "KomFil Documentary IT1A",
     category: "school",
-    description: "A documentary project for our KomFil class. We used After Effects and DaVinci Resolve to edit the video, incorporating interviews, b-roll footage, and motion graphics to create a compelling narrative.",
+    description: "A documentary project for our KomFil class. I used After Effects and DaVinci Resolve to edit the video, incorporating interviews, b-roll footage, and motion graphics to create a compelling narrative.",
     tags: ["Documentary", "After Effects", "DaVinci Resolve", "Filmora"],
     video: "https://www.youtube.com/watch?v=xY954OX0NZ0",
     thumb: "",
@@ -23,6 +23,15 @@ const projects = [
     description: "A music video project for our MAPEH subject when I was Grade 10",
     tags: ["Music Video", "DaVinci Resolve", "Filmora"],
     video: "https://www.youtube.com/watch?v=N7Fy9SxFzlo",
+    thumb: "",
+    gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
+  },
+  {
+    title: "Terry's Vlog #1",
+    category: "personal",
+    description: "This vlog is solely for fun purposes, we filmed our experience going to the mall because we had to order pizza for our christmas party at school. I edited this vlog like a fast paced vlog with a lot of cuts to make it more entertaining.",
+    tags: ["Vlog", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=mWRgnLU6PUo",
     thumb: "",
     gradient: "linear-gradient(135deg, #0f2027, #2c7a8c)"
   },
