@@ -184,10 +184,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ===== Typing effect ===== */
   const roles = [
-    "Aspiring Video Editor",
-    "Color Grading Enthusiast",
+    "Video Editor",
+    "Wants to learn Color Grading",
     "After Effects Beginner",
-    "Always Learning"
+    "Exploring more stuff about Cinematography",
+    "Lighting is my biggest enemy",
   ];
   const typed = document.getElementById("typed-text");
   let roleIdx = 0, charIdx = 0, deleting = false;
