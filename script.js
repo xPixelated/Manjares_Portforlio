@@ -10,6 +10,15 @@ const projects = [
     gradient: "linear-gradient(135deg, #ff7e5f, #feb47b)"
   },
   {
+    title: "EXPECTATIONS - Gender & Society",
+    category: "school",
+    description: "It's a montage about the expectations of society towards men. I used DaVinci Resolve to colorgrade the clips and used motion tracking for the phone. And used Filmora to edit the whole timeline",
+    tags: ["Montage", "DaVinci Resolve", "Filmora"],
+    video: "https://www.youtube.com/watch?v=1fyeRrKwVEI",
+    thumb: "",
+    gradient: "linear-gradient(135deg, #ff7e5f, #feb47b)"
+  },
+  {
     title: "KomFil Documentary IT1A",
     category: "school",
     description: "A documentary project for our KomFil class. I used After Effects and DaVinci Resolve to edit the video, incorporating interviews, b-roll footage, and motion graphics to create a compelling narrative.",
